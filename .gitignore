@@ -1,0 +1,27 @@
+# Gradle / build outputs
+.gradle/
+.gradle-local/
+build/
+**/build/
+out/
+
+# IDE
+.idea/
+*.iml
+
+# Local machine/env
+local.properties
+.android-user/
+.appdata/
+.localappdata/
+.kotlin/
+
+# Logs / profiling
+*.log
+*.hprof
+hs_err_pid*
+
+# OS
+.DS_Store
+Thumbs.db
+

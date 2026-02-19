@@ -1,0 +1,747 @@
+openapi: 3.0.3
+info:
+  title: Walking Assistance API
+  version: 1.0.0
+  description: Spec derived from Android network scaffold code.
+servers:
+  - url: https://catpchqztrlvykxhdnee.supabase.co/functions/v1
+    description: Supabase Edge Functions
+  - url: https://api.walkassist.app
+    description: Production API
+security:
+  - bearerAuth: []
+
+paths:
+  /make-server-3bb61fd1/signup:
+    post:
+      security: []
+      summary: Sign up
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SignUpRequestDto' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SignUpResponseDto' }
+
+  /make-server-3bb61fd1/profile:
+    get:
+      summary: Get profile
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UserProfileDto' }
+
+  /make-server-3bb61fd1/update-user-type:
+    post:
+      summary: Update user type
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateUserTypeRequestDto' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UpdateUserTypeResponseDto' }
+
+  /make-server-3bb61fd1/connect-guardian:
+    post:
+      summary: Connect guardian by email
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ConnectGuardianRequestDto' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ConnectGuardianResponseDto' }
+
+  /make-server-3bb61fd1/create-alert:
+    post:
+      summary: Create alert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateAlertRequestDto' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CreateAlertResponseDto' }
+
+  /make-server-3bb61fd1/alerts:
+    get:
+      summary: Get alerts
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AlertsResponseDto' }
+
+  /make-server-3bb61fd1/health:
+    get:
+      security: []
+      summary: Health
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HealthResponseDto' }
+
+  /invites:
+    post:
+      summary: Create invite
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateInviteRequestDto' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CreateInviteResponseDto' }
+    get:
+      summary: Get invites
+      parameters:
+        - in: query
+          name: status
+          required: false
+          schema: { type: string, default: pending }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InviteListResponseDto' }
+
+  /invites/{inviteId}:
+    delete:
+      summary: Cancel invite
+      parameters:
+        - in: path
+          name: inviteId
+          required: true
+          schema: { type: string }
+      responses:
+        '204': { description: No Content }
+
+  /invites/{token}/accept:
+    post:
+      summary: Accept invite
+      parameters:
+        - in: path
+          name: token
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AcceptInviteRequestDto' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InviteDto' }
+
+  /connections/{connectionId}:
+    delete:
+      summary: Disconnect connection
+      parameters:
+        - in: path
+          name: connectionId
+          required: true
+          schema: { type: string }
+      responses:
+        '204': { description: No Content }
+
+  /events:
+    get:
+      summary: Get events
+      parameters:
+        - in: query
+          name: status
+          required: false
+          schema: { type: string, default: open }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EventListResponseDto' }
+
+  /events/{eventId}/ack:
+    patch:
+      summary: Acknowledge event
+      parameters:
+        - in: path
+          name: eventId
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EventDto' }
+
+  /events/{eventId}/resolve:
+    patch:
+      summary: Resolve event
+      parameters:
+        - in: path
+          name: eventId
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EventDto' }
+
+  /events/sos:
+    post:
+      summary: Create SOS event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateSosEventRequestDto' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AlertDto' }
+
+  /walkers/{walkerId}/location:
+    post:
+      summary: Update walker location
+      parameters:
+        - in: path
+          name: walkerId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WalkerLocationUpdateRequestDto' }
+      responses:
+        '204': { description: No Content }
+
+  /walkers/{walkerId}/status:
+    post:
+      summary: Update walker status
+      parameters:
+        - in: path
+          name: walkerId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WalkerStatusUpdateRequestDto' }
+      responses:
+        '204': { description: No Content }
+    get:
+      summary: Get walker status
+      parameters:
+        - in: path
+          name: walkerId
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WalkerStatusDto' }
+
+  /guardians/me/walkers/status:
+    get:
+      summary: Get guardian walkers status
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WalkerStatusListResponseDto' }
+
+  /guardians/me/walkers/locations:
+    get:
+      summary: Get guardian walkers locations
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WalkerStatusListResponseDto' }
+
+  /walk-sessions/start:
+    post:
+      summary: Start walk session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WalkSessionStartRequestDto' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WalkSessionStartResponseDto' }
+
+  /walk-sessions/{sessionId}/end:
+    post:
+      summary: End walk session
+      parameters:
+        - in: path
+          name: sessionId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WalkSessionEndRequestDto' }
+      responses:
+        '204': { description: No Content }
+
+  /walk-sessions/daily-summary:
+    get:
+      summary: Get daily summary
+      parameters:
+        - in: query
+          name: walkerId
+          required: true
+          schema: { type: string }
+        - in: query
+          name: date
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WalkDailySummaryDto' }
+
+  /notification-settings:
+    get:
+      summary: Get notification settings
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationSettingsDto' }
+    put:
+      summary: Put notification settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NotificationSettingsDto' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationSettingsDto' }
+
+  /devices/fcm-token:
+    post:
+      summary: Register FCM token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegisterDeviceTokenRequestDto' }
+      responses:
+        '204': { description: No Content }
+
+  /calls:
+    post:
+      summary: Create call
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateCallRequestDto' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CallSessionDto' }
+
+  /calls/{callId}/offer:
+    post:
+      summary: Send offer
+      parameters:
+        - in: path
+          name: callId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SessionDescriptionDto' }
+      responses:
+        '204': { description: No Content }
+
+  /calls/{callId}/answer:
+    post:
+      summary: Send answer
+      parameters:
+        - in: path
+          name: callId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SessionDescriptionDto' }
+      responses:
+        '204': { description: No Content }
+
+  /calls/{callId}/ice-candidate:
+    post:
+      summary: Send ICE candidate
+      parameters:
+        - in: path
+          name: callId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IceCandidateDto' }
+      responses:
+        '204': { description: No Content }
+
+  /calls/{callId}/end:
+    post:
+      summary: End call
+      parameters:
+        - in: path
+          name: callId
+          required: true
+          schema: { type: string }
+      responses:
+        '204': { description: No Content }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ApiEnvelopeObject:
+      type: object
+      properties:
+        success: { type: boolean, nullable: true }
+        code: { type: integer, nullable: true }
+        message: { type: string, nullable: true }
+        data: { type: object, nullable: true }
+
+    AuthUserDto:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+    UserProfileDto:
+      type: object
+      required: [id, email, name]
+      properties:
+        id: { type: string }
+        email: { type: string, format: email }
+        name: { type: string }
+        phone: { type: string, nullable: true }
+        user_type: { type: string, nullable: true }
+        created_at: { type: string, nullable: true }
+        updated_at: { type: string, nullable: true }
+    SignUpRequestDto:
+      type: object
+      required: [email, password, name]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 6 }
+        name: { type: string }
+        phone: { type: string, nullable: true }
+    SignUpResponseDto:
+      type: object
+      required: [success, user]
+      properties:
+        success: { type: boolean }
+        user: { $ref: '#/components/schemas/AuthUserDto' }
+    UpdateUserTypeRequestDto:
+      type: object
+      required: [user_type]
+      properties:
+        user_type: { type: string, enum: [walker, guardian] }
+    UpdateUserTypeResponseDto:
+      type: object
+      required: [success, profile]
+      properties:
+        success: { type: boolean }
+        profile: { $ref: '#/components/schemas/UserProfileDto' }
+    ConnectGuardianRequestDto:
+      type: object
+      required: [guardian_email]
+      properties:
+        guardian_email: { type: string, format: email }
+    ConnectGuardianResponseDto:
+      type: object
+      required: [success, connection_id]
+      properties:
+        success: { type: boolean }
+        connection_id: { type: string }
+    GeoPointDto:
+      type: object
+      required: [latitude, longitude]
+      properties:
+        latitude: { type: number, format: double }
+        longitude: { type: number, format: double }
+    CreateAlertRequestDto:
+      type: object
+      required: [alert_type, message]
+      properties:
+        alert_type: { type: string }
+        message: { type: string }
+        location: { allOf: [{ $ref: '#/components/schemas/GeoPointDto' }], nullable: true }
+        distance: { type: number, format: double, nullable: true }
+    AlertDto:
+      type: object
+      required: [id, walker_id, guardian_id, alert_type, message, resolved, created_at]
+      properties:
+        id: { type: string }
+        walker_id: { type: string }
+        guardian_id: { type: string }
+        alert_type: { type: string }
+        message: { type: string }
+        location: { allOf: [{ $ref: '#/components/schemas/GeoPointDto' }], nullable: true }
+        distance: { type: number, format: double, nullable: true }
+        resolved: { type: boolean }
+        created_at: { type: string }
+    CreateAlertResponseDto:
+      type: object
+      required: [success, alerts]
+      properties:
+        success: { type: boolean }
+        alerts:
+          type: array
+          items: { $ref: '#/components/schemas/AlertDto' }
+    AlertsResponseDto:
+      type: object
+      required: [alerts]
+      properties:
+        alerts:
+          type: array
+          items: { $ref: '#/components/schemas/AlertDto' }
+    HealthResponseDto:
+      type: object
+      required: [status, timestamp]
+      properties:
+        status: { type: string }
+        timestamp: { type: string }
+    CreateInviteRequestDto:
+      type: object
+      properties:
+        expires_in_minutes: { type: integer, default: 1440 }
+    InviteDto:
+      type: object
+      required: [id, token, walker_id, status, expires_at, created_at]
+      properties:
+        id: { type: string }
+        token: { type: string }
+        walker_id: { type: string }
+        status: { type: string }
+        expires_at: { type: string }
+        created_at: { type: string }
+    CreateInviteResponseDto:
+      type: object
+      required: [invite]
+      properties:
+        invite: { $ref: '#/components/schemas/InviteDto' }
+    InviteListResponseDto:
+      type: object
+      required: [invites]
+      properties:
+        invites:
+          type: array
+          items: { $ref: '#/components/schemas/InviteDto' }
+    AcceptInviteRequestDto:
+      type: object
+      properties:
+        device_name: { type: string, nullable: true }
+    ConnectionDto:
+      type: object
+      required: [id, walker_id, guardian_id, status, created_at]
+      properties:
+        id: { type: string }
+        walker_id: { type: string }
+        guardian_id: { type: string }
+        status: { type: string }
+        created_at: { type: string }
+        updated_at: { type: string, nullable: true }
+    EventDto:
+      type: object
+      required: [id, walker_id, type, priority, status, message, created_at]
+      properties:
+        id: { type: string }
+        walker_id: { type: string }
+        guardian_id: { type: string, nullable: true }
+        type: { type: string }
+        priority: { type: string }
+        status: { type: string }
+        message: { type: string }
+        location: { allOf: [{ $ref: '#/components/schemas/GeoPointDto' }], nullable: true }
+        distance_meters: { type: number, format: double, nullable: true }
+        created_at: { type: string }
+        acknowledged_at: { type: string, nullable: true }
+        resolved_at: { type: string, nullable: true }
+    EventListResponseDto:
+      type: object
+      required: [events]
+      properties:
+        events:
+          type: array
+          items: { $ref: '#/components/schemas/EventDto' }
+    CreateSosEventRequestDto:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
+        location: { allOf: [{ $ref: '#/components/schemas/GeoPointDto' }], nullable: true }
+    WalkerLocationUpdateRequestDto:
+      type: object
+      required: [latitude, longitude, captured_at]
+      properties:
+        latitude: { type: number, format: double }
+        longitude: { type: number, format: double }
+        captured_at: { type: string }
+    WalkerStatusUpdateRequestDto:
+      type: object
+      required: [battery_percent, is_online, last_active_at]
+      properties:
+        battery_percent: { type: integer, minimum: 0, maximum: 100 }
+        is_online: { type: boolean }
+        last_active_at: { type: string }
+    WalkerStatusDto:
+      type: object
+      required: [walker_id, battery_percent, is_online, last_active_at]
+      properties:
+        walker_id: { type: string }
+        battery_percent: { type: integer }
+        is_online: { type: boolean }
+        last_active_at: { type: string }
+        location: { allOf: [{ $ref: '#/components/schemas/GeoPointDto' }], nullable: true }
+    WalkerStatusListResponseDto:
+      type: object
+      required: [walkers]
+      properties:
+        walkers:
+          type: array
+          items: { $ref: '#/components/schemas/WalkerStatusDto' }
+    WalkSessionStartRequestDto:
+      type: object
+      required: [started_at]
+      properties:
+        started_at: { type: string }
+    WalkSessionStartResponseDto:
+      type: object
+      required: [session_id]
+      properties:
+        session_id: { type: string }
+    WalkSessionEndRequestDto:
+      type: object
+      required: [ended_at, total_distance_km, total_duration_minutes, anomaly_count]
+      properties:
+        ended_at: { type: string }
+        total_distance_km: { type: number, format: double }
+        total_duration_minutes: { type: integer }
+        anomaly_count: { type: integer }
+    WalkDailySummaryDto:
+      type: object
+      required: [walker_id, date, total_distance_km, total_duration_minutes, anomaly_count]
+      properties:
+        walker_id: { type: string }
+        date: { type: string, format: date }
+        total_distance_km: { type: number, format: double }
+        total_duration_minutes: { type: integer }
+        anomaly_count: { type: integer }
+    NotificationSettingsDto:
+      type: object
+      required: [notify_fall, notify_route_deviation, notify_sos, notify_battery_low, notify_sound, notify_vibration]
+      properties:
+        notify_fall: { type: boolean }
+        notify_route_deviation: { type: boolean }
+        notify_sos: { type: boolean }
+        notify_battery_low: { type: boolean }
+        notify_sound: { type: boolean }
+        notify_vibration: { type: boolean }
+    RegisterDeviceTokenRequestDto:
+      type: object
+      required: [fcm_token, device_id]
+      properties:
+        fcm_token: { type: string }
+        device_id: { type: string }
+        device_name: { type: string, nullable: true }
+    CreateCallRequestDto:
+      type: object
+      required: [walker_id, guardian_id]
+      properties:
+        walker_id: { type: string }
+        guardian_id: { type: string }
+    CallSessionDto:
+      type: object
+      required: [id, walker_id, guardian_id, status, created_at]
+      properties:
+        id: { type: string }
+        walker_id: { type: string }
+        guardian_id: { type: string }
+        status: { type: string }
+        created_at: { type: string }
+        ended_at: { type: string, nullable: true }
+    SessionDescriptionDto:
+      type: object
+      required: [sdp, type]
+      properties:
+        sdp: { type: string }
+        type: { type: string, enum: [offer, answer] }
+    IceCandidateDto:
+      type: object
+      required: [candidate]
+      properties:
+        sdp_mid: { type: string, nullable: true }
+        sdp_mline_index: { type: integer, nullable: true }
+        candidate: { type: string }
